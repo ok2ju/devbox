@@ -32,3 +32,11 @@
 2. GitLab: use the `glab` CLI for private resources and for any write (MRs, pipelines, issues, comments). Public pages, READMEs, wikis, and docs: WebFetch is fine.
 3. GitHub: use the `gh` CLI for private resources and for any write (PRs, issues, Actions, comments). Public pages, READMEs, wikis, and docs: WebFetch is fine.
 4. Vulnerability scans: use the `snyk` CLI (`snyk test`, `snyk code test`, `snyk container test`, `snyk iac test`).
+
+## Credentials
+
+1. Never read, extract, print, or copy a credential: tokens, API keys, passwords, cookies, SSH or signing keys. This covers `glab auth token`, `glab config get token`, `gh auth token`, `git credential fill`, `security find-*-password`, `~/.netrc`, `~/.config/glab-cli/`, `~/.config/gh/`, `.env*` files, and secret env vars (`*_TOKEN`, `*_KEY`, `*_SECRET`, `*PASSWORD*`).
+2. Authenticate only through the tool that owns the credential (`glab`, `gh`, `git`, `npm`, `aws`, ...) and let it attach the credential itself. Never put a credential into a shell variable, a command-line argument, an HTTP header, a URL, a file, or a log.
+3. If the owning tool cannot do the task (for example a file upload `glab api` rejects), stop. Do not work around it with `curl` or a script. Tell me what failed and give me the exact command to run myself.
+4. A credential may be used directly only after my explicit approval in this conversation for that one action. The request must name the credential, the destination host, and the reason. Approval for one action does not carry over to the next.
+5. If a credential appears in any output, file, or diff by accident, stop immediately. Tell me where it appeared, do not repeat it, and recommend rotating it.
