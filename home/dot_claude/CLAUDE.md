@@ -10,6 +10,8 @@
 8. Cite file:line instead of quoting code back to me.
 9. Durable state goes to disk (.claude/temp/\*.md) and is referenced by path, not carried in the conversation.
 10. When context passes 150k tokens, say so in one line and recommend /clear.
+11. For parsing, counting, regex, or format conversion over more than a screenful, write a script. Print only the result, not the intermediate data.
+12. Keep this file and other loaded static context stable and free of per-turn variables (no timestamps, no session-specific data), so it stays cache-eligible.
 
 ## Code principles
 
